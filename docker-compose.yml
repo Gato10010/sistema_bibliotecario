@@ -1,0 +1,48 @@
+services:
+  # Configuracion de la conexion a la base de datos
+  db:
+    image: postgres:15
+    container_name: biblioteca_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: 123456789
+      POSTGRES_DB: sistema_bibliotecario
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      # CORRECCIÓN 1: Se usa '/' en vez de ':' para buscar el archivo dentro de la carpeta
+      - ./db_init/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  # Configuracion del servidor web con php
+  php-apache:
+    image: webdevops/php-apache:8.2
+    container_name: php-biblioteca
+    ports:
+      - "8080:80"
+    volumes:
+      # CORRECCIÓN 2: Se agregó '/' al inicio de la ruta del contenedor
+      - ./app:/var/www/html
+    depends_on:
+      - db
+    environment:
+      # CORRECCIÓN 3: Se agregaron guiones bajos
+      WEB_DOCUMENT_ROOT: /var/www/html
+
+  # Configuracion de base de datos de postgres
+  # CORRECCIÓN 4: Se alineó pgadmin a la izquierda (mismo nivel que 'db' y 'php-apache')
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin_biblioteca
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+
+volumes:
+  db_data:
