@@ -1,36 +1,39 @@
-<?php 
-    //conexion a la BD
-    class Conexion{
-    private $host="db";
-    private $dbname="sistema_bibliotecario";
-    private $username="admin";
-    private $password="admin123";
-
-    public function conectar(){
-        try{
-            //verificar si la extension esta instalada
-            if(!extension_loaded('pdo.psql')){
-                die("Error: la extension no esta instalada");
+<?php
+// Conexión a la base de datos PostgreSQL
+class Conexion {
+    private $host = "postgresql-stgonzalezt.alwaysdata.net";
+    private $dbname = "stgonzalezt_sistema_bibliotecario";
+    private $username = "stgonzalezt";
+    private $password = "Zafiro96";
+    
+    public function conectar() {
+        try {
+            // Verificar si la extensión está instalada
+            if (!extension_loaded('pdo_pgsql')) {
+                die("Error: La extensión pdo_pgsql no está instalada en PHP");
             }
-
-            //crear la conexion
+            
+            // Crear conexión PDO
             $dsn = "pgsql:host={$this->host};dbname={$this->dbname}";
-            $conn = new PDO($dsn, $this->username,$this->password);
-
-            //configurar para que muestre errores
-            $conn->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
+            $conn = new PDO($dsn, $this->username, $this->password);
+            
+            // Configurar para que muestre errores
+            $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            
             return $conn;
-        } catch (PDOException $e){
-            die("Error de conexion a la BD: " .$e->getMessage());
+            
+        } catch (PDOException $e) {
+            die("Error de conexión a la base de datos: " . $e->getMessage());
         }
     }
 }
 
-    //probar conexion
-    try{
-        $conexion = new $Conexion();
-        $conn = $conexion->conectar();
-    }catch(Exception $e){
-        die("Error al conectar: " . $e->getMessage());
-    }
+// Probar la conexión
+try {
+    $conexion = new Conexion();
+    $conn = $conexion->conectar();
+    // Si llegamos aquí, la conexión funciona
+} catch (Exception $e) {
+    die("Error al conectar: " . $e->getMessage());
+}
 ?>

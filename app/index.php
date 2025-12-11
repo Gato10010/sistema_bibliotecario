@@ -1,5 +1,4 @@
 <?php
-// Incluir conexión a la base de datos
 require_once 'conexion.php';
 $conexion = new Conexion();
 $conn = $conexion->conectar();

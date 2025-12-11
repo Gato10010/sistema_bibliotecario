@@ -1,53 +1,50 @@
 <?php
-    // Conexxiona a la BD
-    require_once '../conexion.php';
-    $conexion = new Conexion();
-    $conn = $conexion->conectar();
-    
-    //Consultar todos los libros en la BD
+// Conectar a la base de datos
+require_once '../conexion.php';
+$conexion = new Conexion();
+$conn = $conexion->conectar();
 
-    $sql = "SELECT L.*, A.Nombre_completo,
-        C.Nombre_categoria FROM
-        Libro 1
-        LEFT JOIN Autor A ON L.Id_autor = A.Id_autor
-        LEFT JOIN Categoria C ON L.Id_categoria = C.Id_categoria";
-
-    $libros = $conn->query($sql);
+// Consultar todos los libros con información de autores y categorías
+$sql = "SELECT l.*, a.nombre_completo, c.nombre_categoria 
+        FROM libro l 
+        LEFT JOIN autor a ON l.id_autor = a.id_autor 
+        LEFT JOIN categoria c ON l.id_categoria = c.id_categoria";
+$libros = $conn->query($sql);
 ?>
 
-<?php include '../header.php';?>
+<?php include '../header.php'; ?>
 
-<!-- Codigo en HTML  para la presentacion de datos-->
-    <h2>Lista de libros registrados</h2>
-    <div class="card">   
-        <div class="card-body">
-            <?php if($libros ->rowCount() >0): ?>
+<h2>Lista de Libros</h2>
+
+<div class="card">
+    <div class="card-body">
+        <?php if ($libros->rowCount() > 0): ?>
             <table class="table table-striped">
                 <thead>
                     <tr>
-                        <tr>Titulo</tr>
-                        <tr>Nombre del autor</tr>
-                        <tr>Categoria</tr>
-                        <tr>Año</tr>
+                        <th>Título</th>
+                        <th>Autor</th>
+                        <th>Categoría</th>
+                        <th>Año</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <? while($Libro = $libros->fetch()):?>
-                        <tr>
-                            <td><?php echo $Libro["Titulo"];?> </td>
-                            <td><?php echo $Libro["Nombre_completo"];?> </td>
-                            <td><?php echo $Libro["Nombre_categoria"];?> </td>
-                            <td><?php echo $Libro["Anio_publicacion"];?> </td>
-                        </tr>
-                        <?php endwhile;?>
+                    <?php while($libro = $libros->fetch()): ?>
+                    <tr>
+                        <td><?php echo $libro['titulo_libro']; ?></td>
+                        <td><?php echo $libro['nombre_completo']; ?></td>
+                        <td><?php echo $libro['nombre_categoria']; ?></td>
+                        <td><?php echo $libro['anio_publicacion']; ?></td>
+                    </tr>
+                    <?php endwhile; ?>
                 </tbody>
             </table>
-            <?php else: ?>
-                <div class="alert alert-info">
-                    Inventario de libros vacio.
-                </div>
-            <?php endif; ?>
-        </div>
+        <?php else: ?>
+            <div class="alert alert-info">
+                No hay libros registrados.
+            </div>
+        <?php endif; ?>
     </div>
+</div>
 
-    <?php include '../footer.php'; ?>
+<?php include '../footer.php'; ?>
