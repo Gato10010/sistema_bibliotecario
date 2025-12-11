@@ -1,10 +1,10 @@
 <?php
 // Conexión a la base de datos PostgreSQL
 class Conexion {
-    private $host = "postgresql-stgonzalezt.alwaysdata.net";
-    private $dbname = "stgonzalezt_sistema_bibliotecario";
-    private $username = "stgonzalezt";
-    private $password = "Zafiro96";
+    private $host = "postgresql-migamvz.alwaysdata.net";
+    private $dbname = "migamvz_sistema_bibliotecario";
+    private $username = "migamvz";
+    private $password = "CanonG120913?";
     
     public function conectar() {
         try {
